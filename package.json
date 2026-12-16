@@ -1,0 +1,15 @@
+{
+    "name": "mail-alias",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "workspaces": ["apps/worker", "apps/panel", "apps/extension"],
+    "scripts": {
+        "build": "npm run build -w apps/panel && npm run build -w apps/extension",
+        "check-types": "npm run check-types --workspaces",
+        "test": "npm test -w apps/worker",
+        "dev": "npm run build -w apps/panel && npm run dev -w apps/worker",
+        "deploy": "npm run deploy -w apps/worker"
+    },
+    "engines": { "node": ">=22.12" }
+}

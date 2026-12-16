@@ -1,0 +1,77 @@
+# AGENTS.md: rules for mail-alias
+
+mail-alias is its own project, with its own repo and its own
+version (start 0.1.0, bump with every release: `package.json` files,
+`apps/worker/src/version.ts`, `CHANGELOG.md`). It is not part of any other project.
+
+## Never guess
+
+When unsure about a tool, version, flag, API or default, check the official
+docs or search first and name the source. If that doesn't settle it, ask.
+Don't decide for the owner; don't add anything that wasn't asked for.
+
+## Stack
+
+- TypeScript everywhere (the languages of the original stay).
+- Worker: Hono, D1 with plain SQL (no ORM), better-auth (D1 directly),
+  zod, tldts, random-words. Tests: vitest with `@cloudflare/vitest-plugin`
+  in workerd.
+- Panel and popup: plain DOM and TypeScript, bundled with esbuild. No
+  framework, no CSS framework, no CDN.
+- npm workspaces. Ask before adding any dependency; list new ones in your report.
+
+## Layout: one file per layer
+
+Every app splits its code by layer, and every function name carries its layer:
+
+| Layer | File | What |
+| --- | --- | --- |
+| 1 | `routes.ts` (worker), `ui.ts` (panel) | HTTP routes, pages |
+| 2 | `jobs.ts` (worker), `state.ts` (panel) | the logic a route, mail or timer asks for |
+| 3 | `parsing.ts` | pure functions, no I/O |
+| 4 | `tools.ts` | everything outside our code: crypto, Email Service, better-auth, Cloudflare API |
+| 5 | `store.ts` | D1 (worker), device storage (panel) |
+
+The extension uses 7 (`background.ts` 70xxx, `content.ts` 71xxx). The panel's
+own parsing helpers use 35xxx, so they never clash with the Worker's 30xxx
+that the panel imports.
+
+## Naming
+
+- Functions: numbered snake_case, layer first: `_30022_generate_local_part`,
+  `_50045_insert_alias`. Never PascalCase or camelCase for our own names.
+- Types and variables: snake_case (`alias_full`, `api_key_row`). Library
+  names stay as the library writes them.
+- Tests: files `test/_LNNNN_<name>.ts`, test names `_LNNNN_<what_it_checks>`.
+  Never a `test_` prefix. `test/_00000_helpers.ts` holds shared helpers.
+- JSON API keys and SQL columns: snake_case. Times are Unix seconds in our
+  tables; better-auth's tables keep ISO text (mapped to snake_case columns in
+  `tools.ts`).
+- The repo is cloudflare-mail-alias; everything in it is named mail-alias: Worker `mail-alias`, database `mail-alias`,
+  storage keys `mail_alias_*`, header `X-Mail-Alias`, keys `ma_...`.
+
+## Design
+
+- The look: 2 px grid, square corners, dark gold, left sidebar on desktop,
+  bottom tabs on phones. Colors only from the variables in
+  `apps/panel/static/style.css`.
+- Space Mono is the only text font (400 and 700), self-hosted from
+  `apps/panel/static/fonts`. No other font, no font CDN.
+- Icons: Font Awesome 6 Free Solid, self-hosted, written only as escapes
+  (`"\uf1fa"` in TypeScript, `"\f00c"` in CSS). The content script draws the
+  same icons as SVG paths copied from the Font Awesome package.
+- All source files are ASCII. Non-ASCII text is written as escapes.
+
+## Database
+
+Schema changes go into a new numbered file in `apps/worker/migrations`
+(`0002_<what>.sql`), never by editing an applied one.
+
+## Before you finish
+
+- `npm run check-types`, `npm test` and `npm run build` pass.
+- Clean up: no temp files, `.wrangler/` state, logs, test databases or
+  leftover builds you made.
+- Commits: conventional commits with a scope, e.g.
+  `feat(worker): add alias notes`, as nullhxh
+  <nullhxh@users.noreply.github.com>. No Co-Authored-By or AI attribution lines.

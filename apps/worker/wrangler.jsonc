@@ -1,0 +1,29 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "mail-alias",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-01",
+    // Node.js compatibility (better-auth needs AsyncLocalStorage) is on by
+    // default from this date; naming the flag would be an error.
+    // PUBLIC_SIGNUPS, ADMIN_EMAILS, MAIL_FROM and the limits are set in the
+    // dashboard; deploys keep them.
+    "keep_vars": true,
+    "observability": { "enabled": true },
+    // The panel (built from apps/panel into ./app). Unknown paths load it too.
+    "assets": {
+        "directory": "app",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*"]
+    },
+    // Re-sends incoming mail, sends from aliases and sends account mail.
+    "send_email": [{ "name": "EMAIL" }],
+    // Daily: cleanup and the delivery summary.
+    "triggers": { "crons": ["17 3 * * *"] },
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "mail-alias",
+            "migrations_dir": "migrations"
+        }
+    ]
+}

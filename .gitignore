@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+apps/worker/app/
+apps/extension/dist/
+*.log
+.DS_Store
