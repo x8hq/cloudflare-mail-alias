@@ -1,6 +1,6 @@
 {
     "name": "mail alias",
-    "short_name": "flare",
+    "short_name": "mail alias",
     "description": "Email aliases on Cloudflare",
     "start_url": "/",
     "display": "standalone",

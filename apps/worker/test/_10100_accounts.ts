@@ -72,7 +72,7 @@ describe("accounts", () => {
         const token = await sign_up("gus@people.test");
         const bad = await api("POST", "/api/v1/sessions", { redirect_uri: "https://evil.test/" }, token);
         expect(bad.status).toBe(400);
-        const id = "mail-alias@nullhxh";
+        const id = "mail-alias@x8hq";
         const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(id));
         const host = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
         const good = await api<{ token: string }>("POST", "/api/v1/sessions", { redirect_uri: `https://${host}.extensions.allizom.org/` }, token);

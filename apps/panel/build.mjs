@@ -1,5 +1,5 @@
-// Builds the panel into the Worker's assets (../worker/app). With --popup it
-// also writes the popup bundle the extension build picks up.
+// Builds the panel into the Worker's assets (../worker/app). The extension
+// build bundles the popup itself.
 //
 //   node build.mjs           panel for the Worker
 //   node build.mjs --watch   rebuild on change

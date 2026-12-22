@@ -17,7 +17,7 @@ function manifest(browser) {
     return {
         manifest_version: 3,
         name: "mail alias",
-        short_name: "flare",
+        short_name: "mail alias",
         version,
         description: "Email aliases on Cloudflare: your mail-alias Worker or Email Routing rules.",
         icons: { 16: "icon-16.png", 32: "icon-32.png", 48: "icon-48.png", 128: "icon-128.png" },
@@ -27,7 +27,7 @@ function manifest(browser) {
         background: browser === "firefox" ? { scripts: ["background.js"] } : { service_worker: "background.js" },
         content_scripts: [{ matches: ["https://*/*"], js: ["content.js"], run_at: "document_idle" }],
         ...(browser === "firefox" && {
-            browser_specific_settings: { gecko: { id: "mail-alias@nullhxh", strict_min_version: "128.0" } },
+            browser_specific_settings: { gecko: { id: "mail-alias@x8hq", strict_min_version: "128.0" } },
         }),
     };
 }
