@@ -2,9 +2,11 @@
 
 import { app, _20001_on_change, _20005_start } from "./state";
 import { _50001_web_storage } from "./store";
-import { _10001_render, _10019_mount, _10041_create_dialog } from "./ui";
+import { _10020_view } from "./ui";
+import { _10041_create_dialog } from "./ui/aliases";
+import { _10001_render, _10019_mount } from "./ui/render";
 
-_10019_mount(document.getElementById("root")!);
+_10019_mount(document.getElementById("root")!, _10020_view);
 _20001_on_change(_10001_render);
 _10001_render();
 void _20005_start(_50001_web_storage(), "web");
