@@ -83,3 +83,4 @@ Schema changes go into a new numbered file in `apps/worker/migrations`
 - Commits: conventional commits with a scope, e.g.
   `feat(worker): add alias notes`, as x8hq
   <x8hq@users.noreply.github.com>. No Co-Authored-By or AI attribution lines.
+- Pull request titles: written the same way as commits.
