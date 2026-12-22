@@ -2,12 +2,13 @@
 
 import { app, _20001_on_change, _20005_start } from "./state";
 import { _50002_extension_storage } from "./store";
-import { _10001_render, _10019_mount } from "./ui";
+import { _10020_view } from "./ui";
+import { _10001_render, _10019_mount } from "./ui/render";
 
 declare const chrome: { tabs: { query(q: object): Promise<{ url?: string }[]> } };
 
 document.body.classList.add("popup");
-_10019_mount(document.getElementById("root")!);
+_10019_mount(document.getElementById("root")!, _10020_view);
 _20001_on_change(_10001_render);
 app.mode = "popup";
 
