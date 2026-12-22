@@ -48,7 +48,7 @@ export async function _40004_tokens_match(given: string, expected: string): Prom
 // ---------------------------------------------------------------- extensions
 
 /** The mail-alias extension's Firefox ID (fixed in its manifest). */
-export const OWN_EXTENSION_IDS = ["mail-alias@nullhxh"];
+export const OWN_EXTENSION_IDS = ["mail-alias@x8hq"];
 
 const CHROMIUM_ID = /^[a-p]{32}$/;
 

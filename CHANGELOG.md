@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The Firefox extension ID is now `mail-alias@x8hq`. Firefox sees it as a new
+  extension: remove the old one, install the new one and sign in again. Deploy
+  the Worker first, it knows the ID.
+- The short name of the panel and the extension is "mail alias".
+
 ## 0.1.0 (2026-12-14)
 
 First version: a ground-up rewrite of Mailflare with its own rules and design.
