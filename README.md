@@ -1,7 +1,8 @@
 # cloudflare-mail-alias
 
-Your own email alias service on Cloudflare: every alias forwards to your real
-inbox, you reply and write from the alias, and nobody sees your address. A
+Cloudflare Worker for self-hosted email aliases, with a web panel and browser
+extension: every alias forwards to your real inbox, you reply and write from the
+alias, and nobody sees your address. A
 rewrite of [Mailflare](https://github.com/Curetix/mailflare) with its own rules
 and design. Version 0.1.0.
 
@@ -104,7 +105,7 @@ Load `apps/extension/dist/chrome` as an unpacked extension (chrome://extensions,
 developer mode), or `apps/extension/dist/firefox` in Firefox
 (about:debugging). The zips next to them are for uploading. Account sign-in
 from the extension only works for extension IDs the Worker knows: the Firefox
-build's ID `mail-alias@nullhxh` is built in; add your Chromium build's ID (shown on
+build's ID `mail-alias@x8hq` is built in; add your Chromium build's ID (shown on
 chrome://extensions) to `EXTENSION_IDS`.
 
 ## Development

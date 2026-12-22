@@ -26,11 +26,14 @@ Every app splits its code by layer, and every function name carries its layer:
 
 | Layer | File | What |
 | --- | --- | --- |
-| 1 | `routes.ts` (worker), `ui.ts` (panel) | HTTP routes, pages |
+| 1 | `routes.ts` (worker), `ui.ts` and `ui/` (panel) | HTTP routes, pages |
 | 2 | `jobs.ts` (worker), `state.ts` (panel) | the logic a route, mail or timer asks for |
 | 3 | `parsing.ts` | pure functions, no I/O |
 | 4 | `tools.ts` | everything outside our code: crypto, Email Service, better-auth, Cloudflare API |
 | 5 | `store.ts` | D1 (worker), device storage (panel) |
+
+In the panel, `ui.ts` is the frame and picks the page, `ui/` has one file per
+page, `ui/dom.ts` the controls they share and `ui/render.ts` the redraw.
 
 The extension uses 7 (`background.ts` 70xxx, `content.ts` 71xxx). The panel's
 own parsing helpers use 35xxx, so they never clash with the Worker's 30xxx
@@ -67,11 +70,16 @@ that the panel imports.
 Schema changes go into a new numbered file in `apps/worker/migrations`
 (`0002_<what>.sql`), never by editing an applied one.
 
+## Branches
+
+`type/topic`, with the types of the commits, in lower case with hyphens, e.g.
+`feat/alias-notes`. `main` is the only branch that stays.
+
 ## Before you finish
 
 - `npm run check-types`, `npm test` and `npm run build` pass.
 - Clean up: no temp files, `.wrangler/` state, logs, test databases or
   leftover builds you made.
 - Commits: conventional commits with a scope, e.g.
-  `feat(worker): add alias notes`, as nullhxh
-  <nullhxh@users.noreply.github.com>. No Co-Authored-By or AI attribution lines.
+  `feat(worker): add alias notes`, as x8hq
+  <x8hq@users.noreply.github.com>. No Co-Authored-By or AI attribution lines.
