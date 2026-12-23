@@ -17,23 +17,23 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: checkout
         uses: actions/checkout@v6
 
-      - name: Set up Node.js
+      - name: set up node
         uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
 
-      - name: Install
+      - name: install
         run: npm ci
 
-      - name: Check types
+      - name: check types
         run: npm run check-types
 
-      - name: Test
+      - name: test
         run: npm test
 
-      - name: Build
+      - name: build
         run: npm run build
