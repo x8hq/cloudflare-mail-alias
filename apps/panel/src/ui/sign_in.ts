@@ -46,7 +46,7 @@ export function _10030_login_view(): HTMLElement {
         h("button", { type: "button", class: login.kind === "worker" ? "on" : "", onclick: () => { login.kind = "worker"; _10001_render(); } }, i(I.server), "Worker"),
         h("button", { type: "button", class: login.kind === "cloudflare" ? "on" : "", onclick: () => { login.kind = "cloudflare"; _10001_render(); } }, i(I.cloud), "Email Routing"),
     );
-    const card = h("div", { class: "card narrow" }, h("div", { class: "brand" }, h("div", { class: "logo" }, i(I.flare)), "Mail Alias"), seg);
+    const card = h("div", { class: "card narrow" }, h("div", { class: "brand" }, h("div", { class: "logo", "aria-hidden": "true" }), "Mail Alias"), seg);
     if (login.kind === "cloudflare") card.append(..._10033_cloudflare_login());
     else card.append(..._10034_worker_login());
     return h("div", { class: "center" }, card);

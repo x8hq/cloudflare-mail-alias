@@ -35,7 +35,6 @@ export const I = {
     back: "\uf060",
     wand: "\ue2ca",
     lock: "\uf023",
-    flare: "\uf0e7",
 } as const;
 
 export type child = Node | string | number | null | undefined | false | child[];

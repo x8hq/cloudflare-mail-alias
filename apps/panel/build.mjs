@@ -16,7 +16,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(here("static"), out, {
     recursive: true,
-    filter: (src) => !src.endsWith("popup.html") && !/icon-(16|32|48|128)\.png$/.test(src),
+    filter: (src) => !src.endsWith("popup.html") && !/icon-(16|48|128)\.png$/.test(src),
 });
 
 const options = {
