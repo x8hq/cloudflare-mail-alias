@@ -106,20 +106,21 @@ function _10034_worker_login(): HTMLElement[] {
             await _40031_unwrap(_40030_auth_client(url.value, null, () => {}).signIn.magicLink({ email: email.value, callbackURL: "/signed-in" }));
             _10010_toast("If the account exists, a sign-in link is on its way");
         }));
-    const forgot = _10002_button("Forgot Password", null, () =>
+    const forgot = _10002_button("Forgot Password", I.key, () =>
         _10009_busy(forgot, async () => {
             await _40031_unwrap(_40030_auth_client(url.value, null, () => {}).requestPasswordReset({ email: email.value, redirectTo: "/reset-password" }));
             _10010_toast("If the account exists, a reset link is on its way");
-        }), "sm");
-    out.push(_10004_field("Email", email), _10004_field("Password", password), h("div", { class: "row3" }, sign_in, passkey, magic), forgot);
+        }));
+    const more = h("div", { class: "row2" }, forgot);
+    out.push(_10004_field("Email", email), _10004_field("Password", password), h("div", { class: "actions" }, h("div", { class: "row3" }, sign_in, passkey, magic), more));
     if (login.info?.accounts.public_signups) {
         const sign_up = _10002_button("Create Account", I.plus, () =>
             _10009_busy(sign_up, async () => {
                 const client = _40030_auth_client(url.value, null, () => {});
                 await _40031_unwrap(client.signUp.email({ email: email.value, password: password.value, name: email.value.split("@")[0] ?? "" }));
                 _10010_toast("Check your inbox to confirm the address");
-            }), "sm");
-        out.push(sign_up);
+            }));
+        more.append(sign_up);
     }
     return out;
 }

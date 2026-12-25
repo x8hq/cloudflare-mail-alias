@@ -87,12 +87,12 @@ export function _10040_aliases_page(): child {
               { class: "banner gold" },
               h("div", { class: "line", style: "flex:1" },
                   h("strong", null, `${app.selected.size} Selected`),
-                  _10002_button("Enable", I.on, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: true })), "sm"),
-                  _10002_button("Disable", I.off, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: false })), "sm"),
-                  _10002_button("Inbox", I.inbox, () => _10044_bulk_destination(), "sm"),
+                  _10002_button("Enable", I.on, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: true }))),
+                  _10002_button("Disable", I.off, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: false }))),
+                  _10002_button("Inbox", I.inbox, () => _10044_bulk_destination()),
                   _10002_button("Delete", I.trash, () =>
-                      _10013_confirm("Delete Aliases", `Delete ${app.selected.size} aliases? Mail to them will bounce.`, "Delete", () => _10043_bulk_run(_20017_delete_alias)), "sm bad"),
-                  _10002_button("Clear", I.x, () => { app.selected.clear(); _20002_changed(); }, "sm"),
+                      _10013_confirm("Delete Aliases", `Delete ${app.selected.size} aliases? Mail to them will bounce.`, "Delete", () => _10043_bulk_run(_20017_delete_alias)), "bad"),
+                  _10002_button("Clear", I.x, () => { app.selected.clear(); _20002_changed(); }),
               ),
           )
         : null;

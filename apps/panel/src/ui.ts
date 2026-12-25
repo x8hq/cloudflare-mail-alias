@@ -50,7 +50,7 @@ function _10018_layout(current: string, content: child): HTMLElement {
             { class: "who" },
             h("div", { class: "small muted" }, app.connection?.kind === "worker" ? app.connection.url.replace(/^https?:\/\//, "") : "api.cloudflare.com"),
             h("div", { class: "small mono-break" }, _10017_who(), app.me?.role === "admin" && app.me.user ? h("span", { class: "chip gold" }, "Admin") : null),
-            _10002_button("Sign Out", I.out, () => _20007_disconnect(), "sm"),
+            _10002_button("Sign Out", I.out, () => _20007_disconnect()),
         ),
     );
     const tab_pages = app.mode === "popup" ? pages.filter((p) => ["aliases", "inboxes", "keys", "settings"].includes(p.id)) : pages.slice(0, 5);
