@@ -55,8 +55,10 @@ that the panel imports.
 
 ## Design
 
-- The look: 2 px grid, square corners, dark gold, left sidebar on desktop,
-  bottom tabs on phones. Colors only from the variables in
+- The look: 4 px grid, square corners, dark gold, left sidebar on desktop,
+  bottom tabs on phones. Sizes, gaps, padding and line heights are multiples
+  of 4 px. Borders are 2 px and count as part of the padding:
+  `calc(16px - var(--edge))`. Text is 12, 14, 16 or 20 px. Colors only from the variables in
   `apps/panel/static/style.css`.
 - Space Mono is the only text font (400 and 700), self-hosted from
   `apps/panel/static/fonts`. No other font, no font CDN.
