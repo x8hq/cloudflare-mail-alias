@@ -64,9 +64,10 @@ that the panel imports.
   `apps/panel/static/style.css`.
 - The app icon is a bolt on a 64-unit grid, every point a multiple of 4, in
   `apps/panel/static/icon.svg`: gold on dark, reversed in dark mode. The PNG
-  files are drawn from it; home screen icons fill the square. It and the logo
-  are the only rounded shapes. A new shape also goes into `.logo` in
-  `style.css`.
+  files are drawn from it; home screen icons fill the square. The iPhone one,
+  `icon-home-180.png`, is dark on gold, so iOS shows a black bolt on dark in
+  dark mode. The icon and the logo are the only rounded shapes. A new shape
+  also goes into `.logo` in `style.css`.
 - Space Mono is the only text font (400 and 700), self-hosted from
   `apps/panel/static/fonts`. No other font, no font CDN.
 - Icons: Font Awesome 6 Free Solid, self-hosted, written only as escapes
