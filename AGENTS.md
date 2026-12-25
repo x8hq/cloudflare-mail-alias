@@ -56,7 +56,7 @@ that the panel imports.
 ## Design
 
 - The look: 4 px grid, square corners, dark gold, left sidebar on desktop,
-  bottom tabs on phones. Sizes, gaps, padding and line heights are multiples
+  bottom tabs on phones, at most five, the rest of the pages under More. Sizes, gaps, padding and line heights are multiples
   of 4 px. Borders are 2 px and count as part of the padding:
   `calc(16px - var(--edge))`. Text is 12, 14, 16 or 20 px.
   Buttons with text are always 44 px high with 14 px text; only icon buttons

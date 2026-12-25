@@ -11,6 +11,7 @@ import { _10055_import_page } from "./ui/import";
 import { _10050_inboxes_page } from "./ui/inboxes";
 import { _10053_keys_page } from "./ui/keys";
 import { _10070_link_view } from "./ui/link_pages";
+import { _10058_split_tabs, _10059_more_page } from "./ui/more";
 import { _10014_current_page, _10015_go } from "./ui/render";
 import { _10057_settings_page } from "./ui/settings";
 import { _10030_login_view } from "./ui/sign_in";
@@ -53,8 +54,13 @@ function _10018_layout(current: string, content: child): HTMLElement {
             _10002_button("Sign Out", I.out, () => _20007_disconnect()),
         ),
     );
-    const tab_pages = app.mode === "popup" ? pages.filter((p) => ["aliases", "inboxes", "keys", "settings"].includes(p.id)) : pages.slice(0, 5);
+    const split = _10058_split_tabs(pages);
+    const tab_pages = app.mode === "popup" ? pages.filter((p) => ["aliases", "inboxes", "keys", "settings"].includes(p.id)) : split.tabs;
     const tabs = h("nav", { class: "tabs" }, tab_pages.map((p) => _10016_nav_link(p, current)));
+    if (app.mode === "web" && split.more.length) {
+        const in_more = split.more.some((p) => p.id === current);
+        tabs.append(_10016_nav_link({ id: "more", label: "More", icon: I.more }, in_more ? "more" : current));
+    }
     return h("div", { class: "app" }, side, h("main", { class: "main" }, content), tabs);
 }
 
@@ -65,7 +71,7 @@ export function _10020_view(): HTMLElement {
     }
     if (!app.connection) return _10030_login_view();
     const current = _10014_current_page();
-    const known = _20020_pages().some((p) => p.id === current);
+    const known = current === "more" || _20020_pages().some((p) => p.id === current);
     const page = known ? current : "aliases";
     const pages: Record<string, () => child> = {
         aliases: _10040_aliases_page,
@@ -76,6 +82,7 @@ export function _10020_view(): HTMLElement {
         import: _10055_import_page,
         account: _10056_account_page,
         settings: _10057_settings_page,
+        more: () => _10059_more_page(_20020_pages()),
     };
     const body: child[] = [];
     if (app.error) body.push(_10008_banner("bad", app.error));
