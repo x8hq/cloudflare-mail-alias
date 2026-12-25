@@ -65,6 +65,10 @@ that the panel imports.
 - Icons: Font Awesome 6 Free Solid, self-hosted, written only as escapes
   (`"\uf1fa"` in TypeScript, `"\f00c"` in CSS). The content script draws the
   same icons as SVG paths copied from the Font Awesome package.
+- Labels, headings, buttons, chips and email subjects are in US English title
+  case; short words (a, the, to, of, in, for, and, if) stay lower case unless
+  first or last. Hints, errors and messages are sentences. The name shown to
+  people is "Mail Alias".
 - All source files are ASCII. Non-ASCII text is written as escapes.
 
 ## Database

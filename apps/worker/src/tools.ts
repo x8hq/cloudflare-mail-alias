@@ -191,7 +191,7 @@ export function _40031_create_auth(env: Env, ctx: Pick<ExecutionContext, "waitUn
             sendResetPassword: async ({ user, url }) =>
                 send({
                     to: user.email,
-                    subject: "Reset your mail-alias password",
+                    subject: "Reset Your mail-alias Password",
                     text: `Someone asked to reset the password of your mail-alias account.\n\nSet a new password: ${url}\n\nIf this wasn't you, ignore this email.`,
                 }),
         },
@@ -202,7 +202,7 @@ export function _40031_create_auth(env: Env, ctx: Pick<ExecutionContext, "waitUn
             sendVerificationEmail: async ({ user, token }) =>
                 send({
                     to: user.email,
-                    subject: "Verify your email for mail-alias",
+                    subject: "Verify Your Email for mail-alias",
                     text: `Confirm your email address to finish creating your mail-alias account:\n\n${origin}${VERIFY_EMAIL_PAGE}?token=${encodeURIComponent(token)}\n\nIf you didn't sign up, ignore this email.`,
                 }),
             // ADMIN_EMAILS get the admin role once the address is proven theirs.
@@ -254,7 +254,7 @@ export function _40031_create_auth(env: Env, ctx: Pick<ExecutionContext, "waitUn
                         }
                         return {
                             to: email,
-                            subject: "Sign in to mail-alias",
+                            subject: "Sign In to mail-alias",
                             text: `Sign in to your mail-alias account:\n\n${url}\n\nThe link works once and expires in 5 minutes. If you didn't ask for it, ignore this email.`,
                         };
                     }),

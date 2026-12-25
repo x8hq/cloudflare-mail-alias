@@ -39,7 +39,7 @@ import {
 export function _10040_aliases_page(): child {
     const worker = app.backend?.kind === "worker";
     const zone_options: [string, string][] = app.zones.map((z) => [z.id, z.name]);
-    if (worker) zone_options.unshift(["", "All domains"]);
+    if (worker) zone_options.unshift(["", "All Domains"]);
     const search = h(
         "label",
         { class: "search" },
@@ -47,7 +47,7 @@ export function _10040_aliases_page(): child {
         _10005_input({
             id: "alias-search",
             type: "search",
-            placeholder: "Search aliases",
+            placeholder: "Search Aliases",
             value: app.query,
             oninput: (e: Event) => {
                 app.query = (e.target as HTMLInputElement).value;
@@ -62,7 +62,7 @@ export function _10040_aliases_page(): child {
         { class: "head" },
         h("h1", null, "Aliases ", h("span", { class: "muted" }, `${shown.length}`)),
         _10003_icon_button(I.reload, "Reload", () => _20010_load_all(), ""),
-        _10002_button("New alias", I.plus, () => _10041_create_dialog(), "gold"),
+        _10002_button("New Alias", I.plus, () => _10041_create_dialog(), "gold"),
     );
     const tools = h(
         "div",
@@ -70,7 +70,7 @@ export function _10040_aliases_page(): child {
         search,
         zone_options.length > 1 || !worker ? _10006_select(zone_options, app.zone_id, (v) => void _20012_choose_zone(v)) : null,
         _10006_select(
-            [["newest", "Newest"], ["oldest", "Oldest"], ["address", "A-Z"], ...(worker ? [["activity", "Recent mail"] as [string, string]] : [])],
+            [["newest", "Newest"], ["oldest", "Oldest"], ["address", "A-Z"], ...(worker ? [["activity", "Recent Mail"] as [string, string]] : [])],
             app.sort,
             (v) => {
                 app.sort = v as sort_key;
@@ -79,19 +79,19 @@ export function _10040_aliases_page(): child {
         ),
     );
     const status = app.zone_status && !app.zone_status.ready
-        ? _10008_banner("warn", ["Email Routing isn't ready on this domain. ", app.zone_status.setup_url ? h("a", { href: app.zone_status.setup_url, target: "_blank", rel: "noopener" }, "Set it up") : null])
+        ? _10008_banner("warn", ["Email Routing isn't ready on this domain. ", app.zone_status.setup_url ? h("a", { href: app.zone_status.setup_url, target: "_blank", rel: "noopener" }, "Set It Up") : null])
         : null;
     const bulk = selecting
         ? h(
               "div",
               { class: "banner gold" },
               h("div", { class: "line", style: "flex:1" },
-                  h("strong", null, `${app.selected.size} selected`),
+                  h("strong", null, `${app.selected.size} Selected`),
                   _10002_button("Enable", I.on, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: true })), "sm"),
                   _10002_button("Disable", I.off, () => _10043_bulk_run((a) => _20016_update_alias(a, { enabled: false })), "sm"),
                   _10002_button("Inbox", I.inbox, () => _10044_bulk_destination(), "sm"),
                   _10002_button("Delete", I.trash, () =>
-                      _10013_confirm("Delete aliases", `Delete ${app.selected.size} aliases? Mail to them will bounce.`, "Delete", () => _10043_bulk_run(_20017_delete_alias)), "sm bad"),
+                      _10013_confirm("Delete Aliases", `Delete ${app.selected.size} aliases? Mail to them will bounce.`, "Delete", () => _10043_bulk_run(_20017_delete_alias)), "sm bad"),
                   _10002_button("Clear", I.x, () => { app.selected.clear(); _20002_changed(); }, "sm"),
               ),
           )
@@ -99,7 +99,7 @@ export function _10040_aliases_page(): child {
     let list: HTMLElement;
     if (app.loading && app.aliases.length === 0) list = h("div", { class: "empty" }, i(I.reload, "spin"), "Loading");
     else if (shown.length === 0) {
-        list = h("div", { class: "list" }, h("div", { class: "empty" }, i(I.at), app.query ? "No alias matches" : "No aliases yet", app.query ? null : _10002_button("New alias", I.plus, () => _10041_create_dialog(), "gold")));
+        list = h("div", { class: "list" }, h("div", { class: "empty" }, i(I.at), app.query ? "No Alias Matches" : "No Aliases Yet", app.query ? null : _10002_button("New Alias", I.plus, () => _10041_create_dialog(), "gold")));
     } else list = h("div", { class: "list" }, shown.map(_10042_alias_row));
     return [head, tools, status, bulk, list];
 }
@@ -110,8 +110,8 @@ function _10042_alias_row(a: alias): HTMLElement {
         ? h("div", { class: "stats" },
               h("span", { title: "Forwarded" }, i(I.inbox), ` ${a.stats.forwarded}`),
               h("span", { title: "Blocked" }, i(I.ban), ` ${a.stats.blocked}`),
-              h("span", { title: "Sent from the alias" }, i(I.send), ` ${a.stats.sent}`),
-              h("span", { title: "Last mail" }, _35002_time_ago(a.stats.last_email_at)))
+              h("span", { title: "Sent from the Alias" }, i(I.send), ` ${a.stats.sent}`),
+              h("span", { title: "Last Mail" }, _35002_time_ago(a.stats.last_email_at)))
         : null;
     return h(
         "div",
@@ -131,7 +131,7 @@ function _10042_alias_row(a: alias): HTMLElement {
         h(
             "div",
             { class: "body" },
-            h("div", { class: "addr", title: a.address }, a.address, a.external ? h("span", { class: "chip" }, "external") : null),
+            h("div", { class: "addr", title: a.address }, a.address, a.external ? h("span", { class: "chip" }, "External") : null),
             h("div", { class: "sub" }, a.description ? `${a.description} \u00b7 ` : "", "\u2192 ", a.destination),
             stats,
         ),
@@ -143,7 +143,7 @@ function _10042_alias_row(a: alias): HTMLElement {
                 _10009_busy(e.currentTarget as HTMLElement, () => _20016_update_alias(a, { enabled: !a.enabled })), a.enabled ? "sm gold" : "sm"),
             _10003_icon_button(I.pen, "Edit", () => _10045_edit_dialog(a)),
             _10003_icon_button(I.trash, "Delete", () =>
-                _10013_confirm("Delete alias", `Delete ${a.address}? Mail to it will bounce.`, "Delete", () => _20017_delete_alias(a)), "sm bad"),
+                _10013_confirm("Delete Alias", `Delete ${a.address}? Mail to it will bounce.`, "Delete", () => _20017_delete_alias(a)), "sm bad"),
         ),
     );
 }
@@ -155,7 +155,7 @@ async function _10043_bulk_run(action: (a: alias) => Promise<void>) {
 }
 
 function _10044_bulk_destination() {
-    _10012_dialog("Change inbox", (close) => {
+    _10012_dialog("Change Inbox", (close) => {
         const pick = _10046_destination_select(app.defaults.destination);
         const go = _10002_button("Apply", I.check, async () => {
             if (await _10009_busy(go, () => _10043_bulk_run((a) => _20016_update_alias(a, { destination: pick.value })))) close();
@@ -171,19 +171,19 @@ export function _10046_destination_select(value?: string): HTMLSelectElement {
 
 /** The create dialog: domain, name format, prefix, inbox and note. */
 export function _10041_create_dialog(on_created?: (a: alias) => void) {
-    _10012_dialog("New alias", (close) => {
+    _10012_dialog("New Alias", (close) => {
         const d: alias_defaults = { format: "characters", character_count: 6, word_count: 2, separator: "_", prefix_format: "none", ...app.defaults };
         const domains = app.domains.map((x) => x.domain);
         const domain = _10006_select(domains.map((x) => [x, x]), d.domain && domains.includes(d.domain) ? d.domain : (domains[0] ?? ""));
         const local = _10005_input({ id: "new-local", value: _20014_suggest_local_part(d), placeholder: "name" });
-        const format = _10006_select(ALIAS_FORMATS.map((f) => [f, { characters: "Random characters", words: "Random words", domain: "Website name", custom: "Custom" }[f]]), d.format ?? "characters");
-        const prefix = _10006_select(PREFIX_FORMATS.map((f) => [f, { none: "No prefix", domain_without_extension: "site", domain_with_extension: "site.com", full_domain: "www.site.com", custom: "Custom" }[f]]), d.prefix_format ?? "none");
+        const format = _10006_select(ALIAS_FORMATS.map((f) => [f, { characters: "Random Characters", words: "Random Words", domain: "Website Name", custom: "Custom" }[f]]), d.format ?? "characters");
+        const prefix = _10006_select(PREFIX_FORMATS.map((f) => [f, { none: "No Prefix", domain_without_extension: "site", domain_with_extension: "site.com", full_domain: "www.site.com", custom: "Custom" }[f]]), d.prefix_format ?? "none");
         const custom_prefix = _10005_input({ value: d.custom_prefix ?? "", placeholder: "prefix" });
         const count = _10005_input({ type: "number", min: 3, max: 25, value: d.character_count ?? 6 });
         const words = _10005_input({ type: "number", min: 1, max: 5, value: d.word_count ?? 2 });
         const separator = _10006_select([["_", "_"], [".", "."], ["-", "-"], ["", "none"]], d.separator ?? "_");
         const destination = _10046_destination_select(d.destination);
-        const description = _10005_input({ value: app.hostname ?? "", placeholder: "What it's for" });
+        const description = _10005_input({ value: app.hostname ?? "", placeholder: "What It's For" });
         const current = (): alias_defaults => ({
             format: format.value as alias_format,
             prefix_format: prefix.value as prefix_format,
@@ -214,10 +214,10 @@ export function _10041_create_dialog(on_created?: (a: alias) => void) {
         const fields = h(
             "div",
             { class: "stack" },
-            h("div", { class: "line", style: "flex-wrap:nowrap;align-items:flex-end" }, h("div", { style: "flex:1" }, _10004_field("Name", local)), h("button", { type: "button", class: "btn sq", title: "New name", "aria-label": "New name", onclick: regenerate }, i(I.wand))),
+            h("div", { class: "line", style: "flex-wrap:nowrap;align-items:flex-end" }, h("div", { style: "flex:1" }, _10004_field("Name", local)), h("button", { type: "button", class: "btn sq", title: "New Name", "aria-label": "New Name", onclick: regenerate }, i(I.wand))),
             _10004_field("Domain", domain),
             h("div", { class: "grid2" }, _10004_field("Format", format), _10004_field("Prefix", prefix)),
-            h("div", { class: "grid2" }, _10004_field("Characters", count), _10004_field("Words", words), _10004_field("Custom prefix", custom_prefix), _10004_field("Separator", separator)),
+            h("div", { class: "grid2" }, _10004_field("Characters", count), _10004_field("Words", words), _10004_field("Custom Prefix", custom_prefix), _10004_field("Separator", separator)),
             _10004_field("Inbox", destination),
             _10004_field("Note", description),
         );
@@ -227,7 +227,7 @@ export function _10041_create_dialog(on_created?: (a: alias) => void) {
 }
 
 function _10045_edit_dialog(a: alias) {
-    _10012_dialog("Edit alias", (close) => {
+    _10012_dialog("Edit Alias", (close) => {
         const destination = _10046_destination_select(a.destination);
         const description = _10005_input({ value: a.description });
         let enabled = a.enabled;

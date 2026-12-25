@@ -175,7 +175,7 @@ describe("delivery summary", () => {
         const report = _30103_format_report([
             { destination: "me@inbox.test", kind: "undelivered", alias: "shop@example.com", sender: "bob@x.com", subject: "Hi", reason: "E_X: boom", created_at: 0, total: 3 },
         ]);
-        expect(report.subject).toBe("mail-alias: 3 messages not delivered");
+        expect(report.subject).toBe("mail-alias: 3 Messages Not Delivered");
         expect(report.text).toContain("- and 2 more");
     });
 });

@@ -24,19 +24,19 @@ export function _10052_accounts_page(): child {
             { class: "item" },
             i(I.user, u.banned ? "bad" : "gold"),
             h("div", { class: "body" }, h("div", { class: "addr" }, u.email), h("div", { class: "sub" }, `since ${new Date(u.created_at * 1000).toISOString().slice(0, 10)}`)),
-            u.role === "admin" ? h("span", { class: "chip gold" }, "admin") : null,
-            !u.email_verified ? h("span", { class: "chip warn" }, "unconfirmed") : null,
-            u.banned ? h("span", { class: "chip bad" }, "suspended") : null,
+            u.role === "admin" ? h("span", { class: "chip gold" }, "Admin") : null,
+            !u.email_verified ? h("span", { class: "chip warn" }, "Unconfirmed") : null,
+            u.banned ? h("span", { class: "chip bad" }, "Suspended") : null,
             u.id !== app.me?.user?.id
                 ? [
-                      _10003_icon_button(I.shield, u.role === "admin" ? "Make user" : "Make admin", (e) => _10009_busy(e.currentTarget as HTMLElement, () => update(u, { role: u.role === "admin" ? "user" : "admin" })), u.role === "admin" ? "sm gold" : "sm"),
+                      _10003_icon_button(I.shield, u.role === "admin" ? "Make User" : "Make Admin", (e) => _10009_busy(e.currentTarget as HTMLElement, () => update(u, { role: u.role === "admin" ? "user" : "admin" })), u.role === "admin" ? "sm gold" : "sm"),
                       _10003_icon_button(I.ban, u.banned ? "Unsuspend" : "Suspend", (e) => _10009_busy(e.currentTarget as HTMLElement, () => update(u, { banned: !u.banned })), u.banned ? "sm bad" : "sm"),
                   ]
-                : h("span", { class: "chip" }, "you"),
+                : h("span", { class: "chip" }, "You"),
         ),
     );
     return [
         h("div", { class: "head" }, h("h1", null, "Accounts"), _10003_icon_button(I.reload, "Reload", () => { accounts_cache.users = null; _20002_changed(); }, "")),
-        rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.users), "No accounts yet")),
+        rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.users), "No Accounts Yet")),
     ];
 }

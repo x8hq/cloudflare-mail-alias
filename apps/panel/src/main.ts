@@ -15,7 +15,7 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
-// Shared to the installed panel (share_target): open "New alias" for that site.
+// Shared to the installed panel (share_target): open "New Alias" for that site.
 const shared = new URLSearchParams(location.search);
 const shared_url = shared.get("url") ?? shared.get("text")?.match(/https?:\/\/\S+/)?.[0];
 if (shared_url) {

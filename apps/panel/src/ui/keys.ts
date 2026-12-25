@@ -29,7 +29,7 @@ export function _10053_keys_page(): child {
     const m = app.backend!.management!;
     if (!keys_cache.keys) {
         void m.list_api_keys().then((k) => { keys_cache.keys = k; _20002_changed(); }).catch((e) => _10010_toast(_35004_message_of(e), true));
-        return [h("div", { class: "head" }, h("h1", null, "API keys")), h("div", { class: "empty" }, i(I.reload, "spin"), "Loading")];
+        return [h("div", { class: "head" }, h("h1", null, "API Keys")), h("div", { class: "empty" }, i(I.reload, "spin"), "Loading")];
     }
     const origin = app.connection?.kind === "worker" ? app.connection.url : "";
     const rows = keys_cache.keys.map((k) =>
@@ -40,7 +40,7 @@ export function _10053_keys_page(): child {
             h("div", { class: "body" },
                 h("div", { class: "addr" }, k.name, h("span", { class: "muted" }, `  ${k.start}...`)),
                 h("div", { class: "sub" }, `${k.format.format} on ${k.domain ?? "first domain"} \u2192 ${k.destination} \u00b7 used ${_35002_time_ago(k.last_used_at)}`)),
-            _10003_icon_button(I.trash, "Delete", () => _10013_confirm("Delete key", `Delete ${k.name}? Tools using it stop working.`, "Delete", async () => {
+            _10003_icon_button(I.trash, "Delete", () => _10013_confirm("Delete Key", `Delete ${k.name}? Tools using it stop working.`, "Delete", async () => {
                 await m.delete_api_key(k.id);
                 keys_cache.keys = keys_cache.keys!.filter((x) => x.id !== k.id);
                 _20002_changed();
@@ -48,20 +48,20 @@ export function _10053_keys_page(): child {
         ),
     );
     return [
-        h("div", { class: "head" }, h("h1", null, "API keys"), _10002_button("New key", I.plus, () => _10054_key_dialog(), "gold")),
+        h("div", { class: "head" }, h("h1", null, "API Keys"), _10002_button("New Key", I.plus, () => _10054_key_dialog(), "gold")),
         h("p", { class: "muted small" }, "Keys only create aliases, for password managers. In Bitwarden pick addy.io with server ", h("span", { class: "gold" }, `${origin}/api/addy`), " or SimpleLogin with ", h("span", { class: "gold" }, `${origin}/api/simplelogin`), "."),
-        rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.key), "No keys yet")),
+        rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.key), "No Keys Yet")),
     ];
 }
 
 function _10054_key_dialog() {
     const m = app.backend!.management!;
-    _10012_dialog("New API key", (close) => {
+    _10012_dialog("New API Key", (close) => {
         const name = _10005_input({ id: "key-name", placeholder: "Bitwarden" });
         const destination = _10046_destination_select(app.defaults.destination);
-        const domain = _10006_select([["", "First available"], ...app.domains.map((d) => [d.domain, d.domain] as [string, string])], "");
-        const format = _10006_select([["characters", "Random characters"], ["words", "Random words"], ["domain", "Website name"]], "characters");
-        const prefix = _10006_select([["none", "No prefix"], ["domain_without_extension", "site"], ["domain_with_extension", "site.com"], ["full_domain", "www.site.com"]], "none");
+        const domain = _10006_select([["", "First Available"], ...app.domains.map((d) => [d.domain, d.domain] as [string, string])], "");
+        const format = _10006_select([["characters", "Random Characters"], ["words", "Random Words"], ["domain", "Website Name"]], "characters");
+        const prefix = _10006_select([["none", "No Prefix"], ["domain_without_extension", "site"], ["domain_with_extension", "site.com"], ["full_domain", "www.site.com"]], "none");
         const body = h("div", { class: "stack" }, _10004_field("Name", name), _10004_field("Inbox", destination), _10004_field("Domain", domain), h("div", { class: "grid2" }, _10004_field("Format", format), _10004_field("Prefix", prefix)));
         const go = _10002_button("Create", I.key, () =>
             _10009_busy(go, async () => {

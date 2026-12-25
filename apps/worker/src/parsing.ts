@@ -857,8 +857,8 @@ export function _30103_format_report(rows: issue_row[]): { subject: string; text
     const counts: Record<issue_kind, number> = { undelivered: 0, forwarded: 0 };
     for (const row of rows) counts[row.kind] = row.total;
     const subject = [
-        counts.undelivered && `${_30101_plural(counts.undelivered, "message")} not delivered`,
-        counts.forwarded && `${_30101_plural(counts.forwarded, "message")} forwarded unchanged`,
+        counts.undelivered && `${_30101_plural(counts.undelivered, "Message")} Not Delivered`,
+        counts.forwarded && `${_30101_plural(counts.forwarded, "Message")} Forwarded Unchanged`,
     ]
         .filter(Boolean)
         .join(", ");

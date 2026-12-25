@@ -31,19 +31,19 @@ export function _10056_account_page(): child {
     }
     const current = _10005_input({ type: "password", autocomplete: "current-password" });
     const next = _10005_input({ type: "password", autocomplete: "new-password" });
-    const change = _10002_button("Change password", I.lock, () =>
+    const change = _10002_button("Change Password", I.lock, () =>
         _10009_busy(change, async () => {
             await _40031_unwrap(client.changePassword({ currentPassword: current.value, newPassword: next.value, revokeOtherSessions: true }));
             _10010_toast("Password changed; other sessions signed out");
         }), "gold");
-    const add_key = _10002_button("Add passkey", I.finger, () =>
+    const add_key = _10002_button("Add Passkey", I.finger, () =>
         _10009_busy(add_key, async () => {
             await _40031_unwrap(client.passkey.addPasskey({ name: navigator.platform || "passkey" }) as Promise<{ data: unknown; error: null }>);
             account_cache.passkeys = null;
             _20002_changed();
         }), "gold");
-    const remove = _10002_button("Delete account", I.trash, () =>
-        _10012_dialog("Delete account", (close) => {
+    const remove = _10002_button("Delete Account", I.trash, () =>
+        _10012_dialog("Delete Account", (close) => {
             const password = _10005_input({ type: "password" });
             const go = _10002_button("Delete", I.trash, async () => {
                 if (await _10009_busy(go, async () => { await _40031_unwrap(client.deleteUser({ password: password.value })); await _20007_disconnect(); })) close();
