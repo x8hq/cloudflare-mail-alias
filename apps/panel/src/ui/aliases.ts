@@ -131,7 +131,7 @@ function _10042_alias_row(a: alias): HTMLElement {
         h(
             "div",
             { class: "body" },
-            h("div", { class: "addr", title: a.address }, a.address, a.external ? h("span", { class: "chip", style: "margin-left:8px" }, "external") : null),
+            h("div", { class: "addr", title: a.address }, a.address, a.external ? h("span", { class: "chip" }, "external") : null),
             h("div", { class: "sub" }, a.description ? `${a.description} \u00b7 ` : "", "\u2192 ", a.destination),
             stats,
         ),
@@ -214,7 +214,7 @@ export function _10041_create_dialog(on_created?: (a: alias) => void) {
         const fields = h(
             "div",
             { class: "stack" },
-            h("div", { class: "line", style: "flex-wrap:nowrap;align-items:flex-end" }, h("div", { style: "flex:1" }, _10004_field("Name", local)), h("button", { type: "button", class: "btn sq", style: "height:44px;width:44px", title: "New name", "aria-label": "New name", onclick: regenerate }, i(I.wand))),
+            h("div", { class: "line", style: "flex-wrap:nowrap;align-items:flex-end" }, h("div", { style: "flex:1" }, _10004_field("Name", local)), h("button", { type: "button", class: "btn sq", title: "New name", "aria-label": "New name", onclick: regenerate }, i(I.wand))),
             _10004_field("Domain", domain),
             h("div", { class: "grid2" }, _10004_field("Format", format), _10004_field("Prefix", prefix)),
             h("div", { class: "grid2" }, _10004_field("Characters", count), _10004_field("Words", words), _10004_field("Custom prefix", custom_prefix), _10004_field("Separator", separator)),

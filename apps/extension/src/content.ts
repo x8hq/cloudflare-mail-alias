@@ -49,7 +49,7 @@ button[data-state="loading"] svg { animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .alerts { position: fixed; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
 .alert { background: #141418; color: #ECE8DF; border: 2px solid #D4AF37; padding: 10px 14px;
-  font: 400 13px/20px "Space Mono", ui-monospace, monospace; word-break: break-all; }
+  font: 400 14px/20px "Space Mono", ui-monospace, monospace; word-break: break-all; }
 .alert[data-kind="bad"] { border-color: #E0625A; }
 .alert[data-kind="ok"] { border-color: #7FBF7A; }
 `;
@@ -130,7 +130,7 @@ function _71021_quick_create() {
         if (!target) return;
         const r = target.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return hide();
-        const size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, r.height - 8));
+        const size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, Math.floor((r.height - 8) / 4) * 4));
         const inset = Math.max(4, (r.height - size) / 2);
         button.style.setProperty("--size", `${size}px`);
         set("top", `${r.top + (r.height - size) / 2}px`);

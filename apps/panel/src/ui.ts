@@ -49,7 +49,7 @@ function _10018_layout(current: string, content: child): HTMLElement {
             "div",
             { class: "who" },
             h("div", { class: "small muted" }, app.connection?.kind === "worker" ? app.connection.url.replace(/^https?:\/\//, "") : "api.cloudflare.com"),
-            h("div", { class: "small mono-break" }, _10017_who(), app.me?.role === "admin" && app.me.user ? h("span", { class: "chip gold", style: "margin-left:8px" }, "admin") : null),
+            h("div", { class: "small mono-break" }, _10017_who(), app.me?.role === "admin" && app.me.user ? h("span", { class: "chip gold" }, "admin") : null),
             _10002_button("Sign out", I.out, () => _20007_disconnect(), "sm"),
         ),
     );
