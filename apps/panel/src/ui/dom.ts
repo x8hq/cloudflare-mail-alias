@@ -33,6 +33,8 @@ export const I = {
     server: "\uf233",
     chart: "\ue473",
     back: "\uf060",
+    next: "\uf054",
+    more: "\uf141",
     wand: "\ue2ca",
     lock: "\uf023",
 } as const;
