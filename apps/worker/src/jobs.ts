@@ -276,7 +276,7 @@ export async function _20021_send_destination_verification(
     await _50027_set_verification(env.DB, destination.id, await _40001_sha256_hex(token));
     await _40021_send_account_email(env, {
         to: destination.email,
-        subject: "Confirm this inbox for mail-alias",
+        subject: "Confirm This Inbox for mail-alias",
         text: `Someone added ${destination.email} as an inbox for their mail-alias account.\n\nIf this was you, confirm it within 24 hours: ${origin}${VERIFY_DESTINATION_PAGE}?token=${token}\n\nOtherwise ignore this email; nothing will be forwarded to you.`,
     });
 }

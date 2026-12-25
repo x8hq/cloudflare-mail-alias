@@ -85,7 +85,7 @@ body.popup .tabs { display: flex; }
 .btn.sq.sm { width: 32px; padding: 0; }
 .btn.wide { width: 100%; }
 .field { display: flex; flex-direction: column; gap: 8px; }
-.field > span { color: var(--muted); font-size: 12px; line-height: 16px; text-transform: uppercase; letter-spacing: 1px; }
+.field > span { color: var(--muted); font-size: 12px; line-height: 16px; letter-spacing: 1px; }
 .field input, .field select, .field textarea, .search input { height: var(--control); width: 100%; background: var(--input); border: var(--edge) solid var(--line); padding: 0 calc(12px - var(--edge)); outline: none; }
 /* Browsers add 4 px of their own to the text of a select. */
 .field select { padding-left: calc(8px - var(--edge)); }

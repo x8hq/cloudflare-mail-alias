@@ -20,8 +20,8 @@ export function _10051_domains_page(): child {
     const m = app.backend!.management!;
     const admin = _20019_is_admin();
     const add = admin
-        ? _10002_button("Add domain", I.plus, () =>
-              _10012_dialog("Add domain", (close) => {
+        ? _10002_button("Add Domain", I.plus, () =>
+              _10012_dialog("Add Domain", (close) => {
                   const name = _10005_input({ id: "new-domain", placeholder: "example.com" });
                   let shared = false;
                   const go = _10002_button("Add", I.plus, async () => {
@@ -40,11 +40,11 @@ export function _10051_domains_page(): child {
             { class: "item" },
             i(I.globe, "gold"),
             h("div", { class: "body" }, h("div", { class: "addr" }, z.name)),
-            z.shared ? h("span", { class: "chip gold" }, "shared") : h("span", { class: "chip" }, "admins"),
-            admin ? _10003_icon_button(z.shared ? I.on : I.off, z.shared ? "Stop sharing" : "Share with accounts", (e) =>
+            z.shared ? h("span", { class: "chip gold" }, "Shared") : h("span", { class: "chip" }, "Admins"),
+            admin ? _10003_icon_button(z.shared ? I.on : I.off, z.shared ? "Stop Sharing" : "Share with Accounts", (e) =>
                 _10009_busy(e.currentTarget as HTMLElement, async () => { await m.set_domain_shared(z.id, !z.shared); await _20010_load_all(); }), z.shared ? "sm gold" : "sm") : null,
-            admin ? _10003_icon_button(I.trash, "Remove", () => _10013_confirm("Remove domain", `Remove ${z.name}? Delete its aliases first.`, "Remove", async () => { await m.remove_domain(z.id); await _20010_load_all(); }), "sm bad") : null,
+            admin ? _10003_icon_button(I.trash, "Remove", () => _10013_confirm("Remove Domain", `Remove ${z.name}? Delete its aliases first.`, "Remove", async () => { await m.remove_domain(z.id); await _20010_load_all(); }), "sm bad") : null,
         ),
     );
-    return [h("div", { class: "head" }, h("h1", null, "Domains"), add), rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.globe), "No domains yet"))];
+    return [h("div", { class: "head" }, h("h1", null, "Domains"), add), rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "list" }, h("div", { class: "empty" }, i(I.globe), "No Domains Yet"))];
 }

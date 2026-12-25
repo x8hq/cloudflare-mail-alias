@@ -35,7 +35,7 @@ function _10017_who(): string {
     const c = app.connection;
     if (!c) return "";
     if (c.kind === "cloudflare") return "Cloudflare Email Routing";
-    return app.me?.user?.email ?? "Admin token";
+    return app.me?.user?.email ?? "Admin Token";
 }
 
 function _10018_layout(current: string, content: child): HTMLElement {
@@ -43,14 +43,14 @@ function _10018_layout(current: string, content: child): HTMLElement {
     const side = h(
         "aside",
         { class: "side" },
-        h("div", { class: "brand" }, h("div", { class: "logo" }, i(I.flare)), "MAIL ALIAS"),
+        h("div", { class: "brand" }, h("div", { class: "logo" }, i(I.flare)), "Mail Alias"),
         h("nav", { class: "nav" }, pages.map((p) => _10016_nav_link(p, current))),
         h(
             "div",
             { class: "who" },
             h("div", { class: "small muted" }, app.connection?.kind === "worker" ? app.connection.url.replace(/^https?:\/\//, "") : "api.cloudflare.com"),
-            h("div", { class: "small mono-break" }, _10017_who(), app.me?.role === "admin" && app.me.user ? h("span", { class: "chip gold" }, "admin") : null),
-            _10002_button("Sign out", I.out, () => _20007_disconnect(), "sm"),
+            h("div", { class: "small mono-break" }, _10017_who(), app.me?.role === "admin" && app.me.user ? h("span", { class: "chip gold" }, "Admin") : null),
+            _10002_button("Sign Out", I.out, () => _20007_disconnect(), "sm"),
         ),
     );
     const tab_pages = app.mode === "popup" ? pages.filter((p) => ["aliases", "inboxes", "keys", "settings"].includes(p.id)) : pages.slice(0, 5);

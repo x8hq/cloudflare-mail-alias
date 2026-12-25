@@ -16,8 +16,8 @@ const panel_static = here("../panel/static");
 function manifest(browser) {
     return {
         manifest_version: 3,
-        name: "mail alias",
-        short_name: "mail alias",
+        name: "Mail Alias",
+        short_name: "Mail Alias",
         version,
         description: "Email aliases on Cloudflare: your mail-alias Worker or Email Routing rules.",
         icons: { 16: "icon-16.png", 32: "icon-32.png", 48: "icon-48.png", 128: "icon-128.png" },

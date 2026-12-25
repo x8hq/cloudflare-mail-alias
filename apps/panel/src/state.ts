@@ -266,7 +266,7 @@ export function _20020_pages(): { id: string; label: string; icon: string }[] {
         { id: "inboxes", label: "Inboxes", icon: "\uf01c", on: true },
         { id: "domains", label: "Domains", icon: "\uf0ac", on: worker },
         { id: "accounts", label: "Accounts", icon: "\uf0c0", on: worker && _20019_is_admin() && !!app.info?.accounts.enabled },
-        { id: "keys", label: "API keys", icon: "\uf084", on: worker },
+        { id: "keys", label: "API Keys", icon: "\uf084", on: worker },
         { id: "import", label: "Import", icon: "\uf56f", on: app.mode === "web" },
         { id: "account", label: "Account", icon: "\uf007", on: worker && !!app.me?.user },
         { id: "settings", label: "Settings", icon: "\uf013", on: true },

@@ -10,7 +10,7 @@ const EMAIL_INPUT = 'input[type="email"], input[autocomplete~="email" i]';
 const MAX_SIZE = 28;
 const MIN_SIZE = 20;
 const RESULT_MS = 3000;
-const LABEL = "Create alias for this site";
+const LABEL = "Create Alias for This Site";
 
 // Font Awesome 6 Free Solid (CC BY 4.0) paths, drawn as SVG: the page has no icon font.
 const ICONS: Record<state, { box: string; path: string }> = {

@@ -117,7 +117,7 @@ describe("incoming mail", () => {
         const sent: { to: string; subject: string }[] = [];
         const email = { send: async (m: { to: string; subject: string }) => void sent.push(m) } as unknown as SendEmail;
         await _20040_send_delivery_reports({ ...env, EMAIL: email }, new Date(Date.now() + 2000));
-        expect(sent.find((m) => m.to === "report@inbox.test")?.subject).toBe("mail-alias: 1 message forwarded unchanged");
+        expect(sent.find((m) => m.to === "report@inbox.test")?.subject).toBe("mail-alias: 1 Message Forwarded Unchanged");
         sent.length = 0;
         await _20040_send_delivery_reports({ ...env, EMAIL: email }, new Date(Date.now() + 4000));
         expect(sent.find((m) => m.to === "report@inbox.test")).toBeUndefined();

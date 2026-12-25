@@ -30,7 +30,7 @@ export async function _70003_create_for_site(hostname: string): Promise<string> 
     const stored = await chrome.storage.local.get([KEYS.connection, KEYS.alias_defaults, KEYS.zone]);
     const c = stored[KEYS.connection] as connection | undefined;
     const d = (stored[KEYS.alias_defaults] as alias_defaults | undefined) ?? {};
-    if (!c) throw new Error("Open mail alias and connect first");
+    if (!c) throw new Error("Open Mail Alias and connect first");
     if (!d.destination) throw new Error("Create one alias in the popup first, to pick an inbox and domain");
     if (d.format === "custom" || d.prefix_format === "custom") throw new Error("Custom names can only be made in the popup");
     const backend = c.kind === "worker" ? _40010_worker_backend(c.url, c.token) : _40020_cloudflare_backend(c.token);
@@ -68,7 +68,7 @@ const message_of = (e: unknown) => (e instanceof Error ? e.message : String(e));
 chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
         id: MENU_ID,
-        title: "Create alias for this site",
+        title: "Create Alias for This Site",
         contexts: ["page", "editable"],
         documentUrlPatterns: ["https://*/*"],
     });

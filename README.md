@@ -72,7 +72,7 @@ don't arrive.
 Replying to people, and mailing any other address Cloudflare hasn't verified,
 needs Email Sending set up on the domain and the Workers Paid plan.
 
-Open the Worker's URL, choose Worker > Admin token, add your domain under
+Open the Worker's URL, choose Worker > Admin Token, add your domain under
 Domains and your inbox under Inboxes, and create aliases.
 
 ### Settings
@@ -97,11 +97,11 @@ keep them.
 - **Write first** to `bob@shop.com` from `alias@example.com` by sending to
   `alias+bob=shop.com@example.com`. Accounts may only write to people who
   mailed the alias; admins and the admin token may write to anyone.
-- **Password managers** (Bitwarden and others): make a key under API keys,
+- **Password managers** (Bitwarden and others): make a key under API Keys,
   then pick addy.io with server `https://<worker>/api/addy`, or SimpleLogin
   with `https://<worker>/api/simplelogin`.
 - **Phone**: open the panel in Safari and add it to the home screen. Sharing a
-  page to it opens "New alias" for that site.
+  page to it opens "New Alias" for that site.
 
 ## Extension
 
