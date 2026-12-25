@@ -43,7 +43,7 @@ function _10018_layout(current: string, content: child): HTMLElement {
     const side = h(
         "aside",
         { class: "side" },
-        h("div", { class: "brand" }, h("div", { class: "logo" }, i(I.flare)), "Mail Alias"),
+        h("div", { class: "brand" }, h("div", { class: "logo", "aria-hidden": "true" }), "Mail Alias"),
         h("nav", { class: "nav" }, pages.map((p) => _10016_nav_link(p, current))),
         h(
             "div",

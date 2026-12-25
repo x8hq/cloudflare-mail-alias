@@ -10,7 +10,7 @@ import { _10001_render } from "./render";
 const link_state: { done: boolean; message: string | null; error: string | null; started: string | null } = { done: false, message: null, error: null, started: null };
 
 function _10071_link_card(title: string, body: child): HTMLElement {
-    return h("div", { class: "center" }, h("div", { class: "card narrow" }, h("div", { class: "brand" }, h("div", { class: "logo" }, i(I.flare)), "Mail Alias"), h("h1", null, title), body));
+    return h("div", { class: "center" }, h("div", { class: "card narrow" }, h("div", { class: "brand" }, h("div", { class: "logo", "aria-hidden": "true" }), "Mail Alias"), h("h1", null, title), body));
 }
 
 function _10072_once(key: string, action: () => Promise<string>) {
