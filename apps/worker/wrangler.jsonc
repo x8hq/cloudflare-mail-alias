@@ -5,7 +5,7 @@
     "compatibility_date": "2026-12-01",
     // Node.js compatibility (better-auth needs AsyncLocalStorage) is on by
     // default from this date; naming the flag would be an error.
-    // PUBLIC_SIGNUPS, ADMIN_EMAILS, MAIL_FROM and the limits are set in the
+    // AUTH_PUBLIC_SIGNUPS, ADMIN_EMAILS, MAIL_FROM and the limits are set in the
     // dashboard; deploys keep them.
     "keep_vars": true,
     "observability": { "enabled": true },

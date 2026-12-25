@@ -12,11 +12,11 @@ export default defineConfig(async () => {
                     bindings: {
                         ADMIN_TOKEN: "test-admin-token",
                         AUTH_SECRET: "test-auth-secret-at-least-32-characters",
-                        PUBLIC_SIGNUPS: "true",
+                        AUTH_PUBLIC_SIGNUPS: "true",
                         ADMIN_EMAILS: "boss@admin.test",
                         MAIL_FROM: "mail-alias <accounts@mail.test>",
                         MAX_ALIASES_PER_USER: "3",
-                        MAX_SENDS_PER_DAY: "2",
+                        MAX_DAILY_SENDS_PER_USER: "2",
                         TEST_MIGRATIONS: migrations,
                     },
                 },

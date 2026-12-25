@@ -1,7 +1,7 @@
 // Layer 1: the pages opened from emails and the extension.
 
 import type * as api from "../../../worker/src/types";
-import { _35004_message_of, _35005_link_page } from "../parsing";
+import { _35004_message_of, _35005_link_page, _35006_is_https_url } from "../parsing";
 import { _20006_connect, app } from "../state";
 import { _40001_http, _40030_auth_client, _40031_unwrap } from "../tools";
 import { I, _10002_button, _10004_field, _10005_input, _10008_banner, _10009_busy, type child, h, i } from "./dom";
@@ -16,14 +16,22 @@ function _10071_link_card(title: string, body: child): HTMLElement {
 function _10072_once(key: string, action: () => Promise<string>) {
     if (link_state.started === key) return;
     link_state.started = key;
+    _10074_reset();
     action()
         .then((m) => { link_state.done = true; link_state.message = m; })
         .catch((e) => { link_state.error = _35004_message_of(e); })
         .finally(() => _10001_render());
 }
 
+/** Each page starts clean, without the result of the one before. */
+function _10074_reset() {
+    link_state.done = false;
+    link_state.message = null;
+    link_state.error = null;
+}
+
 function _10073_back_button(): HTMLElement {
-    return _10002_button("Open the panel", I.back, () => { history.replaceState(null, "", "/"); link_state.started = null; _10001_render(); }, "gold");
+    return _10002_button("Open the panel", I.back, () => { history.replaceState(null, "", "/"); link_state.started = null; _10074_reset(); _10001_render(); }, "gold");
 }
 
 /** Pages opened from emails and the extension: /verify-email, /verify-destination, /reset-password, /signed-in, /authorize. */
@@ -85,6 +93,13 @@ export function _10070_link_view(): HTMLElement | null {
         if (!c || c.kind !== "worker" || !c.account) {
             return _10071_link_card("Allow extension", [_10008_banner("warn", "Sign in with your account first, then open the extension's sign-in again."), _10073_back_button()]);
         }
+        // Deny goes to the redirect too, so nothing is offered until the Worker knows it.
+        _10072_once(`authorize ${redirect}`, async () => {
+            if (!_35006_is_https_url(redirect)) throw new Error("This app may not use accounts of this Worker");
+            await _40001_http(`${c.url}/api/v1/sessions/check`, { method: "POST", json: { redirect_uri: redirect }, headers: { Authorization: `Bearer ${c.token}` } });
+            return "";
+        });
+        if (!link_state.done) return _10071_link_card("Allow extension", [status(), _10073_back_button()]);
         const deny = _10002_button("Deny", I.x, () => location.replace(`${redirect}#error=access_denied`));
         const allow = _10002_button("Allow", I.check, () =>
             _10009_busy(allow, async () => {

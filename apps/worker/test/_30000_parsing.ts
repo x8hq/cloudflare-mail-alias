@@ -106,6 +106,7 @@ describe("rewriting", () => {
             alias: "shop@example.com",
             envelope_from: "bob@x.com",
             to_reverse: async (c) => _30031_readable_reverse("shop@example.com", c),
+            message_id: "<made@example.com>",
         });
         const head = text(_30042_serialize_message(out));
         expect(head).toContain('From: "Bob (bob at x.com)" <shop+bob=x.com@example.com>');
@@ -113,6 +114,21 @@ describe("rewriting", () => {
         expect(head).toContain(`${ALIAS_HEADER}: shop@example.com`);
         expect(head).not.toContain("Received");
         expect(head).not.toContain("DKIM");
+    });
+
+    it("_30034_adds_a_message_id_only_when_there_is_none", async () => {
+        const ids = async (head: string) => {
+            const out = await _30078_rewrite_inbound(message(head), {
+                alias: "shop@example.com",
+                envelope_from: "bob@x.com",
+                to_reverse: async () => null,
+                message_id: "<made@example.com>",
+            });
+            return out.headers.filter((h) => h.name.toLowerCase() === "message-id").map((h) => h.value);
+        };
+        expect(await ids("From: bob@x.com")).toEqual(["<made@example.com>"]);
+        expect(await ids("From: bob@x.com\r\nMessage-ID: ")).toEqual(["<made@example.com>"]);
+        expect(await ids("From: bob@x.com\r\nMessage-Id: <own@x.com>")).toEqual(["<own@x.com>"]);
     });
 
     it("_30031_rewrites_outbound_from_the_alias", async () => {

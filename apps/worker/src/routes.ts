@@ -195,6 +195,14 @@ export async function _10013_find_verified_destination(env: Env, c: caller, emai
     return d;
 }
 
+/** Refuses a redirect that is not one of the extension's own. */
+export async function _10014_check_redirect(env: Env, redirect_uri: string): Promise<void> {
+    const ids = [...OWN_EXTENSION_IDS, ..._30003_read_settings(env).extension_ids];
+    if (!(await _40011_is_extension_redirect(redirect_uri, ids))) {
+        throw new api_exception(400, "unknown_app", "This app may not use accounts of this Worker");
+    }
+}
+
 // ---------------------------------------------------------------- /api/v1
 
 const v1 = new Hono<app_env>();
@@ -236,10 +244,7 @@ v1.post("/sessions", async (c) => {
     const p = c.var.principal;
     if (p.kind !== "user") throw new api_exception(400, "not_an_account", "Only accounts can authorize apps");
     const { redirect_uri } = await _10010_read_json(c, z.object({ redirect_uri: z.string() }));
-    const ids = [...OWN_EXTENSION_IDS, ..._30003_read_settings(c.env).extension_ids];
-    if (!(await _40011_is_extension_redirect(redirect_uri, ids))) {
-        throw new api_exception(400, "unknown_app", "This app may not use accounts of this Worker");
-    }
+    await _10014_check_redirect(c.env, redirect_uri);
     const context = await p.auth.$context;
     // As old as the session it comes from, so it is never fresher.
     const session = await context.internalAdapter.createSession(
@@ -249,6 +254,13 @@ v1.post("/sessions", async (c) => {
         true,
     );
     return c.json<api.new_session>({ token: session.token }, 201);
+});
+
+/** The panel asks this before it offers Allow or Deny: both go to the redirect. */
+v1.post("/sessions/check", async (c) => {
+    const { redirect_uri } = await _10010_read_json(c, z.object({ redirect_uri: z.string() }));
+    await _10014_check_redirect(c.env, redirect_uri);
+    return c.body(null, 204);
 });
 
 v1.delete("/session", async (c) => {

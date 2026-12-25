@@ -410,6 +410,7 @@ export async function _20035_deliver_to_owner(
                 if (!key) return null;
                 return _30031_readable_reverse(alias.address, contact) ?? _30032_keyed_reverse(alias.address, key);
             },
+            message_id: `<${_30034_random_key(24)}@${_30011_split_address(alias.address)!.domain}>`,
             message_ids: await _50074_message_id_map(db, alias.id, _30071_referenced_ids(parsed.headers), "id"),
         });
         await env.EMAIL.send(

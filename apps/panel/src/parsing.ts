@@ -64,3 +64,12 @@ export function _35004_message_of(error: unknown): string {
 export function _35005_link_page(): { path: string; params: URLSearchParams } {
     return { path: location.pathname, params: new URLSearchParams(location.search) };
 }
+
+/** Whether `value` is an https URL (never javascript: or the like). */
+export function _35006_is_https_url(value: string): boolean {
+    try {
+        return new URL(value).protocol === "https:";
+    } catch {
+        return false;
+    }
+}

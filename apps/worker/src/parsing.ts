@@ -35,14 +35,14 @@ export function _30002_read_limit(value: string | undefined, fallback: number): 
 /** The variables settings are read from (a subset of the Worker's Env). */
 export type settings_env = Partial<
     Record<
-        | "PUBLIC_SIGNUPS"
+        | "AUTH_PUBLIC_SIGNUPS"
         | "ADMIN_EMAILS"
         | "MAIL_FROM"
-        | "TRUSTED_ORIGINS"
-        | "EXTENSION_IDS"
+        | "AUTH_TRUSTED_ORIGINS"
+        | "AUTH_EXTENSION_IDS"
         | "MAX_ALIASES_PER_USER"
         | "MAX_DESTINATIONS_PER_USER"
-        | "MAX_SENDS_PER_DAY",
+        | "MAX_DAILY_SENDS_PER_USER",
         string
     >
 >;
@@ -50,15 +50,15 @@ export type settings_env = Partial<
 /** Deployment settings from the Worker's variables. */
 export function _30003_read_settings(env: settings_env): settings {
     return {
-        public_signups: env.PUBLIC_SIGNUPS === "true",
+        public_signups: env.AUTH_PUBLIC_SIGNUPS === "true",
         admin_emails: new Set(_30001_split_list(env.ADMIN_EMAILS).map((e) => e.toLowerCase())),
         mail_from: env.MAIL_FROM?.trim() || null,
-        trusted_origins: _30001_split_list(env.TRUSTED_ORIGINS),
-        extension_ids: new Set(_30001_split_list(env.EXTENSION_IDS)),
+        trusted_origins: _30001_split_list(env.AUTH_TRUSTED_ORIGINS),
+        extension_ids: new Set(_30001_split_list(env.AUTH_EXTENSION_IDS)),
         limits: {
             aliases: _30002_read_limit(env.MAX_ALIASES_PER_USER, 100),
             destinations: _30002_read_limit(env.MAX_DESTINATIONS_PER_USER, 5),
-            sends_per_day: _30002_read_limit(env.MAX_SENDS_PER_DAY, 50),
+            sends_per_day: _30002_read_limit(env.MAX_DAILY_SENDS_PER_USER, 50),
         },
     };
 }
@@ -622,6 +622,8 @@ export async function _30078_rewrite_inbound(
         alias: string;
         envelope_from: string;
         to_reverse: (contact: string) => Promise<string | null>;
+        /** Used when the message has none: the Email Service refuses mail without one. */
+        message_id: string;
         message_ids?: Map<string, string>;
     },
 ): Promise<parsed_message> {
@@ -642,7 +644,13 @@ export async function _30078_rewrite_inbound(
         const h = await _30074_map_address_header(headers, name, reverse);
         if (h) out.push(h);
     }
-    out.push(..._30073_pass_through(headers, { extra: PASS_THROUGH_INBOUND, ids: options.message_ids }));
+    const has_id = !!_30043_get_header(headers, "Message-ID")?.trim();
+    if (!has_id) out.push({ name: "Message-ID", value: options.message_id });
+    out.push(
+        ..._30073_pass_through(headers, { extra: PASS_THROUGH_INBOUND, ids: options.message_ids }).filter(
+            (h) => has_id || h.name.toLowerCase() !== "message-id",
+        ),
+    );
     for (const value of _30044_get_headers(headers, ALIAS_HEADER)) out.push({ name: ALIAS_HEADER, value });
     out.push({ name: ALIAS_HEADER, value: options.alias });
     return { headers: out, body: message.body };
