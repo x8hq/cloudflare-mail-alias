@@ -83,6 +83,16 @@ describe("accounts", () => {
         expect((await api("GET", "/api/v1/me", undefined, token)).status).toBe(200);
     });
 
+    it("_10109_checks_the_redirect_before_the_panel_offers_it", async () => {
+        const token = await sign_up("jan@people.test");
+        const check = async (redirect_uri: string) => (await api("POST", "/api/v1/sessions/check", { redirect_uri }, token)).status;
+        expect(await check("javascript:alert(1)//")).toBe(400);
+        expect(await check("https://evil.test/")).toBe(400);
+        const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mail-alias@x8hq"));
+        const host = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        expect(await check(`https://${host}.extensions.allizom.org/`)).toBe(204);
+    });
+
     it("_10107_lets_admins_ban_accounts", async () => {
         const token = await sign_up("hal@people.test");
         const users = await api<{ id: string; email: string }[]>("GET", "/api/v1/users");

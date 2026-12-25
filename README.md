@@ -60,9 +60,17 @@ npm run deploy
 
 Then, in the Cloudflare dashboard, for each domain: Email > Email Routing >
 Routing rules > Catch-all address: action "Send to a Worker", worker
-`mail-alias`. Sending from aliases and re-sending incoming mail use the
-`send_email` binding; sending to any address (replies) needs Email Sending set
-up on the domain.
+`mail-alias`.
+
+Also in the dashboard, add every inbox your aliases forward to under
+[Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/)
+and confirm it with the link Cloudflare mails to it. This is separate from
+the inboxes in the panel: Cloudflare only forwards mail to addresses it has
+verified itself, so without it bounces, and mail that could not be rewritten,
+don't arrive.
+
+Replying to people, and mailing any other address Cloudflare hasn't verified,
+needs Email Sending set up on the domain and the Workers Paid plan.
 
 Open the Worker's URL, choose Worker > Admin token, add your domain under
 Domains and your inbox under Inboxes, and create aliases.
@@ -74,14 +82,14 @@ keep them.
 
 | Variable | Meaning |
 | --- | --- |
-| `PUBLIC_SIGNUPS` | `true` lets anyone create an account |
+| `AUTH_PUBLIC_SIGNUPS` | `true` lets anyone create an account |
 | `ADMIN_EMAILS` | Comma-separated emails that become admins once confirmed |
 | `MAIL_FROM` | Sender of account mail, e.g. `mail-alias <accounts@example.com>` |
-| `TRUSTED_ORIGINS` | Extra origins allowed to call `/api/auth` |
-| `EXTENSION_IDS` | Chromium IDs of your extension build (see below) |
-| `MAX_ALIASES_PER_USER` | Default 100 |
-| `MAX_DESTINATIONS_PER_USER` | Default 5 |
-| `MAX_SENDS_PER_DAY` | Default 50 |
+| `AUTH_TRUSTED_ORIGINS` | Extra origins allowed to call `/api/auth` |
+| `AUTH_EXTENSION_IDS` | Chromium IDs of your extension build (see below) |
+| `MAX_ALIASES_PER_USER` | Aliases per account, default 100 |
+| `MAX_DESTINATIONS_PER_USER` | Inboxes per account, default 5 |
+| `MAX_DAILY_SENDS_PER_USER` | Messages an account may send per day, default 50 |
 
 ## Using it
 
@@ -106,7 +114,7 @@ developer mode), or `apps/extension/dist/firefox` in Firefox
 (about:debugging). The zips next to them are for uploading. Account sign-in
 from the extension only works for extension IDs the Worker knows: the Firefox
 build's ID `mail-alias@x8hq` is built in; add your Chromium build's ID (shown on
-chrome://extensions) to `EXTENSION_IDS`.
+chrome://extensions) to `AUTH_EXTENSION_IDS`.
 
 ## Development
 
